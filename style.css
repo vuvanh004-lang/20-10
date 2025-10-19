@@ -1,0 +1,106 @@
+/* Thiết lập chung cho toàn trang */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7); /* Nền màu hồng nhạt */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* Ẩn thanh cuộn */
+}
+
+/* Vùng chứa thiệp, giúp định vị các thành phần */
+.card-container {
+    position: relative;
+    width: 300px;
+    height: 420px;
+    cursor: pointer; /* Biến con trỏ thành hình bàn tay */
+    perspective: 1000px; /* Tạo chiều sâu cho hiệu ứng 3D */
+}
+
+/* Mặt trước của thiệp (lúc đóng) */
+.card-closed {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab; /* Màu hồng đậm hơn */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out; /* Hiệu ứng chuyển động */
+    transform-origin: left center; /* Lật từ cạnh bên trái */
+    z-index: 10; /* Luôn nằm trên */
+}
+
+.card-closed .title {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+    border-bottom: 2px solid white;
+    padding-bottom: 10px;
+}
+
+.card-closed .instruction {
+    font-size: 16px;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+/* Nội dung bên trong thiệp (lúc mở) */
+.card-opened {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff0f5; /* Màu nền thư */
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0; /* Ban đầu ẩn đi */
+    transition: opacity 0.5s 0.5s ease-in-out; /* Hiệu ứng xuất hiện */
+}
+
+.flower-image {
+    max-width: 120px;
+    margin-bottom: 15px;
+}
+
+.letter-content {
+    text-align: center;
+    color: #555;
+}
+
+.letter-content h2 {
+    color: #d63384; /* Màu chữ tiêu đề */
+    margin-top: 0;
+}
+
+.letter-content .signature {
+    margin-top: 20px;
+    font-weight: bold;
+    font-style: italic;
+    color: #d63384;
+}
+
+/* ---- PHẦN QUAN TRỌNG NHẤT: HIỆU ỨNG KHI MỞ ---- */
+
+/* Khi vùng chứa có lớp 'opened', áp dụng CSS này cho mặt trước */
+.card-container.opened .card-closed {
+    transform: rotateY(-180deg); /* Lật mặt trước đi */
+    opacity: 0; /* Làm mờ nó đi */
+}
+
+/* Khi vùng chứa có lớp 'opened', áp dụng CSS này cho nội dung bên trong */
+.card-container.opened .card-opened {
+    opacity: 1; /* Hiện nội dung thư lên */
+    z-index: 20;
+}
